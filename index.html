@@ -280,7 +280,12 @@ try {
   .hero::after{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;
     background:radial-gradient(circle,rgba(255,46,136,.35),transparent 65%);pointer-events:none}
   .hero .lbl{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600}
-  .hero .balance{font-family:"Orbitron",sans-serif;font-size:clamp(34px,9vw,46px);font-weight:800;margin:6px 0 2px;
+  /* O saldo é um botão sem aspeto de botão (alvo do gesto secreto
+     da poupança, como no CashTron normal): sem pista visível. */
+  .hero .balance{display:block;padding:0;border:none;background:none;color:inherit;
+    text-align:left;cursor:pointer;user-select:none;-webkit-user-select:none;
+    touch-action:manipulation;
+    font-family:"Orbitron",sans-serif;font-size:clamp(34px,9vw,46px);font-weight:800;margin:6px 0 2px;
     text-shadow:0 0 18px rgba(0,229,255,.55),0 0 44px rgba(0,229,255,.25);word-break:break-all}
   .hero .balance.neg{color:#ff7aa8;text-shadow:0 0 18px rgba(255,46,136,.6)}
   .hero .sub{color:var(--dim);font-size:13.5px}
@@ -720,9 +725,9 @@ try {
     .ring-btn.donate,.ring-btn.donate svg,.stripe-btn,.support-prompt-yes{animation:none}
     .celebrate-veil,.celebrate-piggy{display:none!important}}
   /* ---------- preferências em Mais → Definições ----------
-     Como no Configurar do TurnTron: Aparência (Claro/Escuro com
-     palavras), Som (a linha toda é o botão, com interruptor) e
-     Guia, agrupados e com o estado escrito; aplicam e ficam
+     Como no Configurar do TurnTron: Aparência e Som (a linha
+     toda é o botão, com interruptor) e Guia, agrupados e com o
+     estado escrito; aplicam e ficam
      guardados logo ao tocar. Idioma e Moeda seguem no mesmo
      cartão, separados por linhas tracejadas. */
   .pref-block{padding:14px 0 2px}
@@ -739,24 +744,7 @@ try {
   .pref-state{margin-left:auto;color:var(--dim);font-weight:700;font-size:15px;
     text-align:right;white-space:nowrap}
   .prefs-note{color:var(--dim);font-weight:600;font-size:14.5px;margin:14px 2px 0}
-  /* Claro/Escuro: botões largos com palavra escrita, o escolhido
-     bem aceso (dourado no claro, ciano no escuro). */
-  .mode-switch{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;
-    padding:5px;border:1.5px solid var(--border);border-radius:16px;
-    background:rgba(4,5,14,.5)}
-  .mode-switch button{min-height:50px;border:1.5px solid transparent;border-radius:12px;
-    background:transparent;color:var(--dim);font-weight:700;font-size:16px;
-    padding:8px 2px;white-space:nowrap;display:flex;align-items:center;
-    justify-content:center;gap:8px;transition:transform .12s}
-  .mode-switch button:active{transform:scale(.97)}
-  .mode-switch button svg{width:20px;height:20px;flex:none}
-  .mode-switch button.active[data-mode-choice="light"]{color:#3a2a00;
-    border-color:#ffc400;background:linear-gradient(180deg,#ffd94d,#ffc400);
-    box-shadow:0 0 14px rgba(255,196,0,.45)}
-  .mode-switch button.active[data-mode-choice="dark"]{color:#04121a;
-    border-color:#00e5ff;background:linear-gradient(90deg,#00e5ff,#4df3ff);
-    box-shadow:0 0 14px rgba(0,229,255,.45)}
-  /* Som e Guia: a linha toda é o botão */
+  /* Aparência, Som e Guia: a linha toda é o botão */
   .pref-toggle{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
     background:none;border:none;color:var(--text);padding-left:0;padding-right:0;
     transition:transform .12s}
@@ -777,7 +765,7 @@ try {
   .pref-chev{flex:none;color:var(--dim);display:grid;place-items:center}
   .pref-chev svg{width:20px;height:20px}
   @media (prefers-reduced-motion:reduce){
-    .pref-toggle,.pref-switch,.pref-switch i,.mode-switch button{transition:none}}
+    .pref-toggle,.pref-switch,.pref-switch i{transition:none}}
 
   /* ---------- Néon claro ----------
      A mesma identidade néon (Orbitron, gradientes, brilhos, cores por
@@ -813,7 +801,6 @@ try {
   html[data-mode="light"] .card{border-color:rgba(0,111,168,.28);
     box-shadow:0 10px 30px rgba(38,52,120,.16)}
   html[data-mode="light"] .rule{box-shadow:0 0 12px rgba(0,180,255,.4)}
-  html[data-mode="light"] .mode-switch{background:rgba(255,255,255,.65)}
   html[data-mode="light"] .pref-ic{background:rgba(255,255,255,.65)}
   html[data-mode="light"] .pref-toggle:not(.off) .pref-switch{border-color:#0096c7;
     background:linear-gradient(90deg,rgba(0,180,255,.35),rgba(0,180,255,.15));
@@ -1383,8 +1370,9 @@ pt:{
   noIncomeCats:"Sem categorias de receita. Cria a primeira no botão Nova categoria, em baixo.",
   newCategory:"Nova categoria",
   settings:"Definições",
-  appearance:"Aparência", lightWord:"Claro", darkWord:"Escuro",
+  appearance:"Aparência",
   modeLightState:"Modo claro", modeDarkState:"Modo escuro",
+  modeDarkAria:"Modo escuro — mudar para o modo claro", modeLightAria:"Modo claro — mudar para o modo escuro",
   sound:"Som", soundOnState:"Som ligado", soundOffState:"Mudo",
   soundOnAria:"Som ligado — desligar o som", soundOffAria:"Mudo — ligar o som",
   prefsNote:"Ficam guardadas logo que tocas — não precisas de confirmar.",
@@ -1567,8 +1555,9 @@ en:{
   noIncomeCats:"No income categories. Create the first one with the New category button below.",
   newCategory:"New category",
   settings:"Settings",
-  appearance:"Appearance", lightWord:"Light", darkWord:"Dark",
+  appearance:"Appearance",
   modeLightState:"Light mode", modeDarkState:"Dark mode",
+  modeDarkAria:"Dark mode — switch to light mode", modeLightAria:"Light mode — switch to dark mode",
   sound:"Sound", soundOnState:"Sound on", soundOffState:"Muted",
   soundOnAria:"Sound on — turn sound off", soundOffAria:"Muted — turn sound on",
   prefsNote:"Saved as soon as you tap — no need to confirm.",
@@ -1751,8 +1740,9 @@ fr:{
   noIncomeCats:"Aucune catégorie de revenu. Crée la première avec le bouton Nouvelle catégorie, ci-dessous.",
   newCategory:"Nouvelle catégorie",
   settings:"Réglages",
-  appearance:"Apparence", lightWord:"Clair", darkWord:"Sombre",
+  appearance:"Apparence",
   modeLightState:"Mode clair", modeDarkState:"Mode sombre",
+  modeDarkAria:"Mode sombre — passer au mode clair", modeLightAria:"Mode clair — passer au mode sombre",
   sound:"Son", soundOnState:"Son activé", soundOffState:"Muet",
   soundOnAria:"Son activé — couper le son", soundOffAria:"Muet — activer le son",
   prefsNote:"Enregistré dès que tu touches — pas besoin de confirmer.",
@@ -1935,8 +1925,9 @@ es:{
   noIncomeCats:"Sin categorías de ingreso. Crea la primera en el botón Nueva categoría, abajo.",
   newCategory:"Nueva categoría",
   settings:"Ajustes",
-  appearance:"Apariencia", lightWord:"Claro", darkWord:"Oscuro",
+  appearance:"Apariencia",
   modeLightState:"Modo claro", modeDarkState:"Modo oscuro",
+  modeDarkAria:"Modo oscuro — cambiar al modo claro", modeLightAria:"Modo claro — cambiar al modo oscuro",
   sound:"Sonido", soundOnState:"Sonido activado", soundOffState:"Silencio",
   soundOnAria:"Sonido activado — desactivar el sonido", soundOffAria:"Silencio — activar el sonido",
   prefsNote:"Se guarda en cuanto tocas — no hace falta confirmar.",
@@ -2139,6 +2130,13 @@ var userName = ""; /* nome personalizado (Olá, [nome]), posto no guia */
 var welcomed = false; /* guia de boas-vindas já visto neste telemóvel */
 var supportPrompt = {lastMonth:null, configuredAt:null, done:false}; /* mensagem mensal de apoio, como no TurnTron */
 var stepsDismissed = false; /* cartão «Começa em 3 passos» fechado no X: não volta */
+/* Poupança escondida, como no CashTron normal: as contas do tipo
+   Poupança não aparecem — nem no saldo total, nem no disponível,
+   nem nas listas de contas, nem nos formulários — e não há pista
+   visível nenhuma. Três toques seguidos no saldo total mostram/
+   escondem. Não se guarda: ao reabrir a app volta a ficar oculta. */
+var showSavings = false;
+var balanceTaps = {count:0, last:0};
 /* Moeda de apresentação (guia inicial e Mais → Definições): muda só o
    símbolo e o formato de TODOS os valores — sem conversão nem taxas,
    os números guardados (cêntimos) ficam exatamente iguais. Quem já
@@ -2358,8 +2356,11 @@ function accountBalance(acc, y, m){
   });
   return bal;
 }
+function visibleAccounts(){
+  return S.accounts.filter(function(a){ return showSavings || a.kind!=="poupanca"; });
+}
 function totalBalance(y,m){
-  return S.accounts.reduce(function(t,a){ return t+accountBalance(a,y,m); },0);
+  return visibleAccounts().reduce(function(t,a){ return t+accountBalance(a,y,m); },0);
 }
 function monthTotals(y,m){
   var rec=0, desp=0;
@@ -2402,6 +2403,11 @@ function sndClick(){ beep(880,0,0.06,"square",0.03); }
 function sndGood(){ beep(660,0,0.09,"square",0.04); beep(990,0.08,0.1,"square",0.04); beep(1320,0.16,0.14,"square",0.035); }
 function sndBad(){ beep(392,0,0.12,"sawtooth",0.035); beep(262,0.1,0.18,"sawtooth",0.035); }
 function sndNav(){ beep(520,0,0.05,"triangle",0.035); beep(780,0.045,0.06,"triangle",0.03); }
+/* Desbloqueio do gesto secreto da poupança (mostrar e esconder). */
+function sndUnlock(){
+  beep(880,0,0.08,"triangle",0.045); beep(1175,0.08,0.09,"triangle",0.045);
+  beep(1568,0.17,0.16,"triangle",0.04); beep(2093,0.17,0.12,"sine",0.02);
+}
 /* Checkpoint do passo a passo, igual ao TurnTron: ao avançar, um
    arpejo curto cuja raiz sobe a cada passo (chegar aos passos
    2..6: Lá, Si, Dó, Ré, Mi). Voltar atrás fica com o clique. */
@@ -2680,14 +2686,29 @@ function categoryValuesHtml(){
     + '</section>';
 }
 
+/* Gesto secreto, como no CashTron normal: 3 toques seguidos no
+   saldo mostram/escondem a poupança. */
+function onBalanceTap(){
+  var now = Date.now();
+  balanceTaps.count = now-balanceTaps.last<700 ? balanceTaps.count+1 : 1;
+  balanceTaps.last = now;
+  if(balanceTaps.count>=3){
+    balanceTaps.count = 0;
+    showSavings = !showSavings;
+    sndUnlock();
+    renderView();
+  } else sndClick();
+}
 function renderInicio(){
   var tot = monthTotals(curY,curM);
   var bal = totalBalance(curY,curM);
+  var vis = visibleAccounts();
   var isCurrent = curY===today.getFullYear() && curM===today.getMonth();
-  var hasData = S.movements.length>0 || S.accounts.some(function(a){return a.initial!==0;});
-  var html = '<section class="hero"><div class="lbl">'+(isCurrent?t("totalBalance"):t("totalBalanceEnd",{month:monthName(curM)}))+'</div>'
-    + '<div class="balance'+(bal<0?" neg":"")+'">'+fmt(bal)+'</div>'
-    + '<div class="sub">'+t("accountsMonth",{n:S.accounts.length,monthYear:monthYear(curY,curM)})+'</div>'
+  var hasData = S.movements.length>0 || vis.some(function(a){return a.initial!==0;});
+  var balLbl = isCurrent?t("totalBalance"):t("totalBalanceEnd",{month:monthName(curM)});
+  var html = '<section class="hero"><div class="lbl">'+balLbl+'</div>'
+    + '<button type="button" class="balance'+(bal<0?" neg":"")+'" data-balance-tap aria-label="'+esc(balLbl+" "+fmt(bal))+'">'+fmt(bal)+'</button>'
+    + '<div class="sub">'+t("accountsMonth",{n:vis.length,monthYear:monthYear(curY,curM)})+'</div>'
     + '<div class="hero-grid">'
     +   '<div class="hero-stat"><div class="k">'+t("incomeMonthStat")+'</div><div class="v pos">'+fmt(tot.rec)+'</div></div>'
     +   '<div class="hero-stat"><div class="k">'+t("expensesMonthStat")+'</div><div class="v neg">'+fmt(tot.desp)+'</div></div>'
@@ -2723,8 +2744,8 @@ function renderInicio(){
 
   /* contas */
   html += '<section class="card"><h2>'+t("myAccounts")+'</h2>';
-  if(!S.accounts.length) html += '<p class="empty">'+t("noAccountsHome")+'</p>';
-  S.accounts.forEach(function(acc){
+  if(!vis.length) html += '<p class="empty">'+t("noAccountsHome")+'</p>';
+  vis.forEach(function(acc){
     var k = ACC_KINDS[acc.kind]||ACC_KINDS.conta;
     var b = accountBalance(acc,curY,curM);
     html += '<button class="row-item" data-edit-acc="'+acc.id+'">'+iconBox(k[1],k[2])
@@ -2804,9 +2825,10 @@ function renderMovimentos(){
 
 /* ================= vista: Contas ================= */
 function renderContas(){
+  var vis = visibleAccounts();
   var html = '<section class="card"><h2>'+t("accountsAndBalances")+'</h2>';
-  if(!S.accounts.length) html += '<p class="empty">'+t("noAccountsYet")+'</p>';
-  S.accounts.forEach(function(acc){
+  if(!vis.length) html += '<p class="empty">'+t("noAccountsYet")+'</p>';
+  vis.forEach(function(acc){
     var k = ACC_KINDS[acc.kind]||ACC_KINDS.conta;
     var b = accountBalance(acc,curY,curM);
     html += '<button class="row-item" data-edit-acc="'+acc.id+'">'+iconBox(k[1],k[2])
@@ -3012,14 +3034,12 @@ function renderMais(){
      Guia (que saíram do topo — lá fica só o donativo), depois
      Idioma e Moeda, tudo no mesmo cartão. */
   var html = '<section class="card"><h2>'+t("settings")+'</h2>'
-    + '<div class="pref-block">'
-    +   '<div class="pref-head"><span class="pref-ic gold" aria-hidden="true">'+icon("contrast")+'</span>'
-    +   '<span class="pref-lbl" id="modeLbl">'+t("appearance")+'</span>'
-    +   '<span class="pref-state" id="modeState">'+t(mode==="dark"?"modeDarkState":"modeLightState")+'</span></div>'
-    +   '<div class="mode-switch" role="group" aria-labelledby="modeLbl">'
-    +     '<button type="button" data-mode-choice="light" aria-pressed="'+(mode==="light")+'">'+icon("sun")+'<span>'+t("lightWord")+'</span></button>'
-    +     '<button type="button" data-mode-choice="dark" aria-pressed="'+(mode==="dark")+'">'+icon("moon")+'<span>'+t("darkWord")+'</span></button>'
-    +   '</div></div>'
+    + '<button type="button" class="pref-block pref-toggle'+(mode==="dark"?"":" off")+'" id="modeBtn"'
+    +   ' aria-pressed="'+(mode==="dark")+'" aria-label="'+esc(t(mode==="dark"?"modeDarkAria":"modeLightAria"))+'">'
+    +   '<span class="pref-head"><span class="pref-ic gold" aria-hidden="true">'+icon("contrast")+'</span>'
+    +   '<span class="pref-lbl">'+t("appearance")+'</span>'
+    +   '<span class="pref-state" id="modeState">'+t(mode==="dark"?"modeDarkState":"modeLightState")+'</span></span>'
+    +   '<span class="pref-switch" aria-hidden="true"><i></i></span></button>'
     + '<button type="button" class="pref-block pref-toggle'+(soundOn?"":" off")+'" id="soundBtn"'
     +   ' aria-pressed="'+soundOn+'" aria-label="'+esc(t(soundOn?"soundOnAria":"soundOffAria"))+'">'
     +   '<span class="pref-head"><span class="pref-ic cyan" id="soundIc" aria-hidden="true">'+icon(soundOn?"sound":"mute")+'</span>'
@@ -3059,10 +3079,8 @@ function renderMais(){
     + '<p class="credit">'+t("creditBy")+'</p>';
 
   document.getElementById("view-mais").innerHTML = html;
-  applyMode(); /* acende Claro/Escuro conforme o modo guardado */
-  Array.prototype.forEach.call(document.querySelectorAll("[data-mode-choice]"), function(btn){
-    btn.addEventListener("click", function(){ setMode(btn.getAttribute("data-mode-choice")); });
-  });
+  applyMode(); /* põe o interruptor da Aparência conforme o modo guardado */
+  document.getElementById("modeBtn").addEventListener("click", toggleMode);
   document.getElementById("soundBtn").addEventListener("click", toggleSound);
   document.getElementById("helpBtn").addEventListener("click", function(){ sndClick(); openWelcome(); });
   bindLanguageOptions(document.getElementById("maisLanguage"), "mais");
@@ -3252,7 +3270,17 @@ function confirmSheet(title, text, actionLabel, onConfirm){
 }
 function field(label, inner){ return '<div class="field"><label>'+label+'</label>'+inner+'</div>'; }
 function accountOptions(selectedId){
-  return S.accounts.map(function(a){
+  var list = visibleAccounts();
+  /* Ao editar um movimento/conta que já está na poupança escondida,
+     ela continua na lista (só o nome, sem saldo) para o registo não
+     mudar de conta sem o utilizador reparar. Se só houver poupança,
+     mostra-se tudo, para o formulário não ficar sem conta nenhuma. */
+  if(selectedId!=null && !list.some(function(a){return a.id===selectedId;})){
+    var sel = accById(selectedId);
+    if(sel) list = list.concat([sel]);
+  }
+  if(!list.length) list = S.accounts;
+  return list.map(function(a){
     return '<option value="'+a.id+'"'+(a.id===selectedId?" selected":"")+'>'+esc(accLabel(a))+'</option>';
   }).join("");
 }
@@ -3272,7 +3300,9 @@ function categoryOptions(kind, selectedId){
 function movementForm(mv){
   if(!S.accounts.length){ toast(t("createAccountFirst"), true); sndBad(); return; }
   var isNew = !mv;
-  mv = mv || {kind:"despesa",description:"",amount:null,date:todayIso(),categoryId:null,accountId:S.accounts[0].id,toAccountId:S.accounts.length>1?S.accounts[1].id:S.accounts[0].id,paid:true};
+  var visAcc = visibleAccounts();
+  var firstAcc = visAcc.length ? visAcc[0] : S.accounts[0];
+  mv = mv || {kind:"despesa",description:"",amount:null,date:todayIso(),categoryId:null,accountId:firstAcc.id,toAccountId:visAcc.length>1?visAcc[1].id:firstAcc.id,paid:true};
   var kind = mv.kind;
   function draw(){
     var kinds = [["despesa",t("expense")],["receita",t("incomeSingular")],["transferencia",t("transfer")]];
@@ -3408,7 +3438,9 @@ function accountForm(acc){
 function billForm(bill){
   if(!S.accounts.length){ toast(t("createAccountFirst"), true); sndBad(); return; }
   var isNew = !bill;
-  bill = bill || {kind:"despesa",description:"",amount:null,dueDate:todayIso(),categoryId:null,accountId:S.accounts[0].id,paid:false,movementId:null};
+  var visAcc = visibleAccounts();
+  var firstAcc = visAcc.length ? visAcc[0] : S.accounts[0];
+  bill = bill || {kind:"despesa",description:"",amount:null,dueDate:todayIso(),categoryId:null,accountId:firstAcc.id,paid:false,movementId:null};
   var kind = bill.kind;
   function draw(){
     var html = '<h2 id="sheetTitle">'+(isNew?t("newBillTitle"):t("editBillTitle"))+'</h2>'
@@ -3687,6 +3719,7 @@ function bindDynamic(){
     });
   }
   on("[data-goto]", function(el){ goto(el.getAttribute("data-goto")); });
+  on("[data-balance-tap]", function(){ onBalanceTap(); });
   on("[data-dismiss-steps]", function(){
     stepsDismissed = true; saveState(); sndClick(); renderView();
   });
@@ -3805,19 +3838,21 @@ function initWelcome(){
   });
 }
 
-/* Aparência (Mais → Definições): Claro/Escuro com palavras, como
-   no TurnTron. applyMode pinta a página e, se as Definições
-   estiverem desenhadas, acende o botão do modo ativo. */
+/* Aparência (Mais → Definições): interruptor igual ao do Som —
+   a linha toda alterna escuro/claro (ligado = escuro). applyMode
+   pinta a página e, se as Definições estiverem desenhadas, põe
+   o interruptor e o estado conforme o modo ativo. */
 function applyMode(){
   document.documentElement.setAttribute("data-mode", mode);
   document.getElementById("metaColorScheme").setAttribute("content", mode);
   document.getElementById("metaThemeColor").setAttribute("content",
     mode === "light" ? "#e9efff" : "#04102a");
-  Array.prototype.forEach.call(document.querySelectorAll("[data-mode-choice]"), function(btn){
-    var on = btn.getAttribute("data-mode-choice") === mode;
-    btn.classList.toggle("active", on);
-    btn.setAttribute("aria-pressed", String(on));
-  });
+  var b = document.getElementById("modeBtn");
+  if(b){
+    b.classList.toggle("off", mode !== "dark");
+    b.setAttribute("aria-pressed", String(mode === "dark"));
+    b.setAttribute("aria-label", t(mode === "dark" ? "modeDarkAria" : "modeLightAria"));
+  }
   var st = document.getElementById("modeState");
   if(st) st.textContent = t(mode === "dark" ? "modeDarkState" : "modeLightState");
 }
@@ -3832,6 +3867,9 @@ function setMode(choice){
   else { beep(880,0,0.07,"triangle",0.04);
     beep(587,0.07,0.14,"triangle",0.04); }
   toast(mode === "light" ? t("modeLightToast") : t("modeDarkToast"));
+}
+function toggleMode(){
+  setMode(mode === "dark" ? "light" : "dark");
 }
 /* Som (Mais → Definições): a linha toda liga/desliga, com o
    estado escrito e o interruptor à direita, como no TurnTron. */
