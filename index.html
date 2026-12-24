@@ -49,14 +49,24 @@ try {
     --green:#2effa8; --amber:#ffd60a; --gold:#ffc400; --violet:#9d6bff;
     --shadow:0 10px 34px rgba(0,0,0,.5);
     --radius:20px;
-    /* Faixa livre por baixo dos botões do menu (sugestão grátis,
-       24 dez 2026, igual ao TurnTron): o selo «Powered by Netlify»
-       do plano grátis fica fixo no canto inferior direito e tapava
-       os botões do menu horizontal. Em vez de pagar para o tirar,
-       o menu sobe e esta faixa fica só para o selo — nenhum botão
-       fica tapado. Na preview (fora do Netlify) o selo não aparece
-       e vê-se a faixa livre com o nome da app à esquerda. */
-    --netlify-strip:60px;
+    /* Faixa livre por baixo dos botões do menu: o selo «Powered by
+       Netlify» do plano grátis fica fixo no canto inferior direito
+       e tapava os botões do menu horizontal. Em vez de pagar para
+       o tirar, o menu sobe e esta faixa fica só para o selo —
+       nenhum botão fica tapado. Na preview (fora do Netlify) o
+       selo não aparece e vê-se a faixa livre com o nome da app à
+       esquerda.
+       Teste de alinhamento (24 dez 2026, medido na foto do
+       telemóvel): o selo tem ~41px de altura, fica a 16px do
+       fundo (centro a ~36px, topo a ~57px) e ignora a área segura
+       do iPhone. Antes a faixa somava 60px + área segura (34px),
+       por isso o texto ficava centrado a 64px do fundo, bem acima
+       do selo, com um buraco por baixo. Agora a faixa tem 64px
+       no total — já inclui a zona da área segura, que não se soma
+       outra vez — e o texto desce para o centro do selo (36px):
+       texto e selo na mesma linha, botões acima livres. Só a
+       barra do sistema da preview (--bottom-padding) se soma. */
+    --netlify-strip:64px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -77,7 +87,7 @@ try {
       linear-gradient(180deg,#071c42 0%, #04102a 45%, #030b20 100%);
     background-size:auto,auto,28px 28px,28px 28px,140px 140px,140px 140px,auto;
     background-attachment:fixed;
-    padding-bottom:calc(96px + var(--netlify-strip) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    padding-bottom:calc(96px + var(--netlify-strip) + var(--bottom-padding,0px));
   }
   button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
   button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
@@ -327,21 +337,40 @@ try {
     background:linear-gradient(90deg,var(--accent),var(--violet),var(--accent2)) top/100% 3px no-repeat,
       rgba(6,8,26,.92);
     backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
-    box-shadow:0 -10px 34px rgba(0,0,0,.55);
-    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+    box-shadow:0 -10px 34px rgba(0,0,0,.55)}
+    /* sem padding de área segura aqui: a faixa do selo, por baixo
+       dos botões, já ocupa essa zona (ver --netlify-strip) */
   .bottomnav-in{display:grid;grid-template-columns:repeat(5,1fr);
     padding:8px calc(6px + env(safe-area-inset-right,0px)) 8px calc(6px + env(safe-area-inset-left,0px))}
   /* faixa do selo Netlify: livre à direita para o selo fixo do
      plano grátis; à esquerda só o nome, discreto, para a faixa
      não parecer um buraco onde o selo não existe (preview/app
      instalada). Os botões ficam todos acima dela. */
-  .netlify-strip{height:var(--netlify-strip);display:flex;align-items:center;
-    padding:0 calc(16px + env(safe-area-inset-right,0px)) 0 calc(16px + env(safe-area-inset-left,0px));
+  .netlify-strip{height:calc(var(--netlify-strip) + var(--bottom-padding,0px));
+    display:flex;align-items:center;
+    /* padding de baixo de 8px: centro do texto a 36px do fundo,
+       na mesma linha do centro do selo Netlify */
+    padding:0 calc(16px + env(safe-area-inset-right,0px))
+      calc(8px + var(--bottom-padding,0px))
+      calc(16px + env(safe-area-inset-left,0px));
     border-top:1px solid rgba(35,42,94,.55);
     color:var(--dim);font-weight:600;font-size:13px;
     letter-spacing:.04em;white-space:nowrap}
   .netlify-strip b{color:var(--accent);font-weight:700}
   html[data-mode="light"] .netlify-strip{border-top-color:rgba(185,198,242,.7)}
+  /* Selo «Powered by Netlify» em pílula (o que o plano grátis
+     injeta fixo no canto inferior direito): fica preso à faixa,
+     a 16px do fundo e alinhado à direita com o texto da faixa —
+     em ecrã largo acompanha a largura da app (640px) em vez de
+     fugir para o canto da janela. Não se esconde nem se encolhe,
+     só se alinha; camada acima da barra (40) e abaixo das folhas
+     (50+), para nunca tapar os botões do menu. */
+  a[href*="netlify.com"]:not(:has(> img[src*="netlify-badge"])){
+    position:fixed !important;
+    right:max(calc(16px + env(safe-area-inset-right,0px)),
+      calc(50% - 304px)) !important;
+    bottom:calc(16px + var(--bottom-padding,0px)) !important;
+    z-index:41 !important;margin:0 !important}
   /* Selo «Powered by Netlify» (só existe na versão pública, no fim
      da página): nunca fica por cima dos botões do menu horizontal
      inferior. Fica no fluxo da página, com altura contida e camada
@@ -357,9 +386,9 @@ try {
   body > a[href*="netlify.com"]:has(> img[src*="netlify-badge"]),
   .wrap > a[href*="netlify.com"]:has(> img[src*="netlify-badge"]){
     display:block;width:fit-content;margin-left:auto;margin-right:auto;
-    margin-bottom:calc(max(env(safe-area-inset-bottom,0px),
-      var(--bottom-padding,0px)) + 96px + var(--netlify-strip))}
-  @media print{.bottomnav,.fab{display:none !important}}
+    margin-bottom:calc(var(--bottom-padding,0px)
+      + 96px + var(--netlify-strip))}
+  @media print{.bottomnav,.fab,a[href*="netlify.com"]{display:none !important}}
   .bottomnav button{--bb:var(--accent);display:flex;flex-direction:column;align-items:center;
     justify-content:center;gap:3px;padding:6px 2px 5px;border-radius:16px;min-height:58px;min-width:0;
     border:none;background:transparent;color:var(--dim);
@@ -382,7 +411,7 @@ try {
   @media (max-width:360px){.bottomnav .nav-ic{width:42px}
     .bottomnav button{font-size:11.5px}}
   .fab{position:fixed;right:max(18px,calc(50% - 302px));z-index:41;width:60px;height:60px;border-radius:50%;
-    bottom:calc(92px + var(--netlify-strip) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    bottom:calc(92px + var(--netlify-strip) + var(--bottom-padding,0px));
     background:linear-gradient(90deg,var(--accent),#4df3ff);color:#04121a;display:grid;place-items:center;
     box-shadow:0 0 26px rgba(0,229,255,.55),0 10px 24px rgba(0,0,0,.5);border:2px solid var(--accent);
     transition:transform .12s}
@@ -419,7 +448,7 @@ try {
   .form-err{display:none;color:#ff7aa8;font-weight:700;font-size:14px;margin:0 0 12px}
   .form-err.on{display:block}
   .toast{position:fixed;left:50%;transform:translate(-50%,20px);z-index:60;opacity:0;pointer-events:none;
-    bottom:calc(170px + var(--netlify-strip) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    bottom:calc(170px + var(--netlify-strip) + var(--bottom-padding,0px));
     background:#11173d;border:1.5px solid var(--accent);color:var(--text);border-radius:13px;
     padding:12px 17px;font-weight:600;font-size:14.5px;box-shadow:0 0 24px rgba(46,255,168,.3);transition:.25s;max-width:92vw;text-align:center}
   .toast.on{opacity:1;transform:translate(-50%,0)}
